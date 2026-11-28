@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3eee4">
+  <title>Verdad o Reto</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%23e4572e'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <!-- Configuración -->
+    <section id="setup" class="screen active">
+      <header class="masthead">
+        <p class="kicker">Juego de grupo · un celular</p>
+        <h1>Verdad <em>o</em> Reto</h1>
+      </header>
+
+      <form id="player-form" class="add" autocomplete="off">
+        <label class="label" for="player-input">Nuevo jugador</label>
+        <input id="player-input" type="text" maxlength="20" placeholder="Nombre">
+        <div id="gender-options" class="segmented" role="radiogroup" aria-label="Género"></div>
+        <button type="submit" class="btn">Agregar</button>
+      </form>
+
+      <div>
+        <p class="label">Jugadores <span id="player-count"></span></p>
+        <ol id="player-list" class="players"></ol>
+        <p id="msg" class="msg"></p>
+      </div>
+
+      <button id="start-btn" class="btn solid" disabled>Empezar →</button>
+    </section>
+
+    <!-- Juego -->
+    <section id="game" class="screen">
+      <div class="topbar">
+        <button id="back-btn" class="link">← Jugadores</button>
+        <span id="round" class="label"></span>
+      </div>
+
+      <div class="wheel-wrap">
+        <div class="pointer" aria-hidden="true"></div>
+        <canvas id="wheel" aria-label="Ruleta de jugadores"></canvas>
+        <button id="spin-btn" class="spin">Girar</button>
+      </div>
+
+      <div id="turn" class="turn hidden">
+        <p class="label">Le toca a</p>
+        <p id="turn-name" class="turn-name"></p>
+        <div class="choice">
+          <button id="truth-btn" class="btn" data-type="verdad">Verdad</button>
+          <button id="dare-btn" class="btn solid" data-type="reto">Reto</button>
+        </div>
+        <p id="rule" class="msg"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Carta -->
+  <div id="prompt-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <article class="sheet">
+      <p class="label"><span id="prompt-type"></span> · <span id="prompt-player"></span></p>
+      <p id="prompt-text" class="prompt-text"></p>
+      <div class="row">
+        <button id="skip-btn" class="btn">Otra</button>
+        <button id="done-btn" class="btn solid">Hecho</button>
+      </div>
+    </article>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
